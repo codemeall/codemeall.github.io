@@ -20,6 +20,23 @@
 	</script>
 	<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}Abdul Aziz is a Lead Software Engineer building AI agents, LLM-powered features, and agentic delivery workflows, backed by 10+ years shipping mobile-first products, scalable web platforms, and production-grade APIs.{% endif %}">
 	<meta name="keywords" content="Lead Software Engineer, AI agents, LLM integration, open-weight models, agent orchestration, MCP, Claude Code, Cursor, Codex, AI-augmented development, mobile app development, full stack engineer, React Native, Flutter, Swift, Kotlin, SDK development, Node.js, Next.js">
+	{% if page.collection == "posts" %}
+	{% assign share_title = page.title | strip_html | escape %}
+	{% assign share_desc = page.description | default: site.description | strip_html | escape %}
+	{% if page.image %}{% assign share_image = page.image | absolute_url %}{% else %}{% assign share_image = '/assets/profile.jpg' | absolute_url %}{% endif %}
+	<link rel="canonical" href="{{ page.url | absolute_url }}">
+	<meta property="og:type" content="article">
+	<meta property="og:site_name" content="Abdul Aziz">
+	<meta property="og:title" content="{{ share_title }}">
+	<meta property="og:description" content="{{ share_desc }}">
+	<meta property="og:url" content="{{ page.url | absolute_url }}">
+	<meta property="og:image" content="{{ share_image }}">
+	<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+	<meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
+	<meta name="twitter:title" content="{{ share_title }}">
+	<meta name="twitter:description" content="{{ share_desc }}">
+	<meta name="twitter:image" content="{{ share_image }}">
+	{% endif %}
 
 	<!-- Bootstrap -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet"
