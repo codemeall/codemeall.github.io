@@ -2,29 +2,10 @@ title: "Abdul Aziz | Lead Software Engineer | AI Agents, Mobile & Full-Stack"
 description: "Abdul Aziz is a Lead Software Engineer building AI agents, LLM-powered features, and agentic delivery workflows, backed by 10+ years shipping mobile-first products, scalable web platforms, and production-grade APIs."
 baseurl: ""
 url: "https://codemeall.github.io"
-permalink: /blog/:title/
 
-# Agent-written and in-progress drafts. They render at /preview/<name>/ so they
-# can be reviewed on the live site, but they are never listed on /blog, never in
-# the RSS feed, and carry a noindex tag. Publishing moves a file into _posts/.
-collections:
-  previews:
-    output: true
-    permalink: /preview/:name/
-
-defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: post
-  - scope:
-      path: ""
-      type: previews
-    values:
-      layout: post
-      noindex: true
-
+# The engineering blog lives at https://iamabdulaziz.com/blog/.
+# Paths under blog/ are static HTML redirects. Archived Markdown is kept
+# out of the build so it does not collide with those redirects.
 exclude:
   - AGENTS.md
   - CLAUDE.md
@@ -32,6 +13,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - .obsidian
+  - _archived_posts
   - _templates
   - _scripts
   - vendor
@@ -40,5 +22,4 @@ markdown: kramdown
 theme: null
 
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
