@@ -1,4 +1,2 @@
-# Published posts and publishing tooling need the owner's review.
-/_posts/ @codemeall
-/.pages.yml @codemeall
+# Site configuration and workflows need the owner's review.
 /.github/ @codemeall
